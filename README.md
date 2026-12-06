@@ -9,6 +9,8 @@ A student on slow Wi-Fi who clicked Submit before the deadline is marked late an
 **Headline (final-10-minute cohort, 1,000 students, public Indian network profiles; there was no student pilot, see D8):**
 with the stamp taken at finalize (arm B) the median run misjudged **1.50%** of the students who were truly on time; with the stamp taken when the hash commitment arrives (arm C, same code, same schedule, same network) it misjudged **0.00%** in all three runs. That is about **4.8** expected on-time students misjudged per 1,000-student course for arm B, against 0 for arm C. Source: [`results/headline.md`](results/headline.md).
 
+In short: even a modern direct-to-cloud upload marks about 5 on-time last-minute submitters late per 1,000-student course because of slow Wi-Fi; DeadlineDrop's hash commitment marks none.
+
 ## Screenshots (live Cloud Run, 24 Nov 2026)
 
 One student, one file, one deadline, a throttled link, and both builds on the same assignment. Each image has the page URL and the capture time (IST) burned into the bottom.
@@ -29,11 +31,6 @@ Run it: `make demo`
 
 **Live deployment:** ran live 6-25 Nov 2026 on Cloud Run (asia-south1); shut down on 25 Nov 2026, the day before the free-trial credit ended. Evidence: `results/` (frozen at tag `evidence-frozen`); the deployed configuration is in `results/cloud-inventory/`. Run it locally with `make demo`.
 
-## The repeatable sentence
-
-> The intern who showed that even a modern direct-to-cloud upload marks about 5 on-time last-minute submitters late per 1,000-student course for having slow Wi-Fi, and fixed it with a hash commitment.
-
-The "about 5" is the model-scaled 4.8 in the Claims table (arm B, stamp at finalize); arm C, the hash commitment, misjudged 0.
 
 ## Architecture
 
@@ -82,7 +79,7 @@ Every number on this page is in this table, with the file it comes from and how 
 | --- | --- | --- |
 | Arm B, median misclassification at 1,000 students: 1.50% (min-max 1.50%-2.19%, 3 runs) | [`results/headline.md`](results/headline.md) | `tools/summary.py` over the counted B runs at 1,000: truly on time (clicked at least 5 s before the deadline on the k6 VM's NTP-synced clock) but recorded late or missing, divided by truly on time. |
 | Arm C, same cohort: 0.00% in all 3 runs, and 0 error cells summed over all 10 counted arm C runs | [`results/headline.md`](results/headline.md) | Same schedule and network as arm B; error cells are on-time-to-late plus late-to-on-time. |
-| About 4.8 (the repeatable sentence says about 5) on-time students misjudged by arm B per 1,000-student course (model 4.2, measured over model 1.14) | [`results/headline.md`](results/headline.md) | The model's count at 1x (assumes one third of the course submits in the final 10 minutes) scaled by measured over model cohort rate for B (1.50% over 1.32%). A model-scaled estimate, not a direct count. |
+| About 4.8 (the "In short" line says about 5) on-time students misjudged by arm B per 1,000-student course (model 4.2, measured over model 1.14) | [`results/headline.md`](results/headline.md) | The model's count at 1x (assumes one third of the course submits in the final 10 minutes) scaled by measured over model cohort rate for B (1.50% over 1.32%). A model-scaled estimate, not a direct count. |
 | Arm A, same cohort: 1.50% median, 1.32% model for B, 1.30% model for A | [`results/headline.md`](results/headline.md) | Same method; model from `tools/model/model.py`, pre-registered. A and B misjudged the same students: the error is slow uploads, not load. |
 | Arm C commit latency at 1,000 students: p95 192 ms, p99 340 ms, target 500 ms | [`results/headline.md`](results/headline.md) | Median over 3 runs of each run's k6 commit latency percentile. |
 | Arm C commit, one 1,000-student run: app 101.0 ms, URL signing 73.0 ms, database 26.0 ms | [`results/runs/20261121T200324Z_C_1000_r1/confusion.json`](results/runs/20261121T200324Z_C_1000_r1/confusion.json) | Server-Timing medians over 1,000 commits; signing (IAM signBlob) is the largest phase. |
